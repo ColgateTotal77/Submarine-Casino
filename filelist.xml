@@ -1,0 +1,5 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<contentpackage name="Submarine Casino" modversion="0.1.8" corepackage="False" steamworkshopid="3814108809" gameversion="1.15.33.2" AccentColor="{R:255 G:255 B:255 A:255}">
+  <Dependency identifier="luacs" names="LuaCsForBarotrauma" ids="2559634234" SteamAppIds="" isoptional="False" order="None" />
+  <Item file="%ModDir%/Items/slotmachine.xml" />
+</contentpackage>

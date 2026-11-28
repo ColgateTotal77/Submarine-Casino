@@ -1,0 +1,264 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Items>
+  <Override>
+    <Item name="Slot Machine" identifier="slotmachine" tags="slotmachine" category="Misc" subcategory="Gambling" scale="0.5" description="Winnings are paid directly from the submarine bank. If funds are insufficient, only the available balance is paid. Nominal return: 97%. Applies to multiplayer campaign submarines only.">
+      <Sprite texture="%ModDir:2532991202%/Items/Misc/Gambling.png" sourcerect="0,0,141,235" origin="0.5,0.5" depth="0.600" />
+      <DecorativeSprite texture="%ModDir:2532991202%/Items/Misc/Gambling.png" sourcerect="0,236,141,235" origin="0.5,0.5" depth="0.597" />
+      <DecorativeSprite texture="%ModDir:2532991202%/Items/Misc/Gambling.png" sourcerect="142,160,141,18" origin="0.5,-6.3" depth="0.600" />
+      <DecorativeSprite texture="%ModDir:2532991202%/Items/Misc/Gambling.png" sourcerect="142,179,82,32" origin="0.5,2.77" depth="0.598">
+        <Conditional HasTag="jackpot" targetcontaineditem="true" />
+      </DecorativeSprite>
+      <DecorativeSprite texture="%ModDir:2532991202%/Items/Misc/Gambling.png" sourcerect="142,212,82,32" origin="0.5,2.77" depth="0.598">
+        <Conditional HasTag="win" targetcontaineditem="true" />
+      </DecorativeSprite>
+      <DecorativeSprite texture="%ModDir:2532991202%/Items/Misc/Gambling.png" sourcerect="142,245,82,32" origin="0.5,2.77" depth="0.598">
+        <Conditional HasStatusTag="lose" />
+      </DecorativeSprite>
+      <DecorativeSprite texture="%ModDir:2532991202%/Items/Misc/Gambling.png" sourcerect="303,0,86,75" depth="0.599" origin="0.5,0.2" offset="0,110" offsetanim="Noise" offsetanimspeed="20.0">
+        <AnimationConditional HasTag="Rolling" />
+        <IsActiveConditional HasTag="Rolling" />
+      </DecorativeSprite>
+      <Controller canbeselected="true" selectkey="Select" hidehud="false" issecondaryitem="false" drawuserbehind="false" AllowSelectingWhenSelectedByOther="false">
+        <StatusEffect type="Always" target="This" SetTags="disabled" setvalue="true" oneshot="true">
+          <Conditional HasTag="neq casinomanaged" />
+        </StatusEffect>
+        <StatusEffect type="OnActive" target="This" targetitemcomponent="CustomInterface" canbeselected="false" drawhud="false" setvalue="true">
+          <Conditional HasStatusTag="neq haschip" />
+        </StatusEffect>
+      </Controller>
+      <CustomInterface canbeselected="false" selectkey="Select" drawhud="false">
+        <GuiFrame style="ItemUI" absoluteoffset="0,0" anchor="BottomCenter" relativesize="0.12,0.12" />
+        <Button text="Play">
+          <StatusEffect type="OnUse" target="This" SetTags="Rolling" targetitemcomponent="CustomInterface" canbeselected="false" drawhud="false" setvalue="true">
+            <RequiredItem items="gamblingchip" type="Contained" />
+            <Conditional HasTag="neq casinomanaged" />
+          </StatusEffect>
+          <StatusEffect type="OnUse" target="This" targetitemcomponent="ItemContainer" allowdraganddrop="false" allowaccess="false" setvalue="true">
+            <RequiredItem items="gamblingchip" type="Contained" />
+            <Conditional HasTag="neq casinomanaged" />
+          </StatusEffect>
+          <StatusEffect type="OnUse" target="This" duration="3">
+            <RequiredItem items="gamblingchip" type="Contained" />
+            <Sound file="Content/Sounds/UI/UIswitch2.ogg" frequencymultiplier="2.0" loop="true" range="200" volume="1" />
+            <Conditional HasTag="neq casinomanaged" />
+          </StatusEffect>
+          <StatusEffect type="OnUse" target="Contained" disabledeltatime="true">
+            <RequiredItem items="gamblingchip" type="Contained" />
+            <Remove />
+            <Conditional HasTag="neq casinomanaged" targetcontainer="true" />
+          </StatusEffect>
+          <StatusEffect type="OnUse" target="This" delay="1" stackable="false" disabledeltatime="true" setvalue="true" spawnitemrandomly="true">
+            <RequiredItem items="gamblingchip" type="Contained" />
+            <Sound file="Content/Sounds/UI/UI_labelCart.ogg" frequencymultiplier="1.2" loop="false" range="200" volume="1" />
+            <SpawnItem identifier="sm_symbol_seven" spawnposition="ThisInventory" spawnifcantbecontained="true" spawnifinventoryfull="true" />
+            <SpawnItem identifier="sm_symbol_king" spawnposition="ThisInventory" spawnifcantbecontained="true" spawnifinventoryfull="true" />
+            <SpawnItem identifier="sm_symbol_queen" spawnposition="ThisInventory" spawnifcantbecontained="true" spawnifinventoryfull="true" />
+            <SpawnItem identifier="sm_symbol_spade" spawnposition="ThisInventory" spawnifcantbecontained="true" spawnifinventoryfull="true" />
+            <SpawnItem identifier="sm_symbol_heart" spawnposition="ThisInventory" spawnifcantbecontained="true" spawnifinventoryfull="true" />
+            <SpawnItem identifier="sm_symbol_diamond" spawnposition="ThisInventory" spawnifcantbecontained="true" spawnifinventoryfull="true" />
+            <SpawnItem identifier="sm_symbol_club" spawnposition="ThisInventory" spawnifcantbecontained="true" spawnifinventoryfull="true" />
+            <SpawnItem identifier="sm_symbol_king" spawnposition="ThisInventory" spawnifcantbecontained="true" spawnifinventoryfull="true" />
+            <SpawnItem identifier="sm_symbol_queen" spawnposition="ThisInventory" spawnifcantbecontained="true" spawnifinventoryfull="true" />
+            <SpawnItem identifier="sm_symbol_spade" spawnposition="ThisInventory" spawnifcantbecontained="true" spawnifinventoryfull="true" />
+            <SpawnItem identifier="sm_symbol_heart" spawnposition="ThisInventory" spawnifcantbecontained="true" spawnifinventoryfull="true" />
+            <SpawnItem identifier="sm_symbol_diamond" spawnposition="ThisInventory" spawnifcantbecontained="true" spawnifinventoryfull="true" />
+            <SpawnItem identifier="sm_symbol_club" spawnposition="ThisInventory" spawnifcantbecontained="true" spawnifinventoryfull="true" />
+            <Conditional HasTag="neq casinomanaged" />
+          </StatusEffect>
+          <StatusEffect type="OnUse" target="This" delay="2" stackable="false" disabledeltatime="true" setvalue="true" spawnitemrandomly="true">
+            <RequiredItem items="gamblingchip" type="Contained" />
+            <Sound file="Content/Sounds/UI/UI_labelCart.ogg" frequencymultiplier="1.2" loop="false" range="200" volume="1" />
+            <SpawnItem identifier="sm_symbol_seven" spawnposition="ThisInventory" spawnifcantbecontained="true" spawnifinventoryfull="true" />
+            <SpawnItem identifier="sm_symbol_king" spawnposition="ThisInventory" spawnifcantbecontained="true" spawnifinventoryfull="true" />
+            <SpawnItem identifier="sm_symbol_queen" spawnposition="ThisInventory" spawnifcantbecontained="true" spawnifinventoryfull="true" />
+            <SpawnItem identifier="sm_symbol_spade" spawnposition="ThisInventory" spawnifcantbecontained="true" spawnifinventoryfull="true" />
+            <SpawnItem identifier="sm_symbol_heart" spawnposition="ThisInventory" spawnifcantbecontained="true" spawnifinventoryfull="true" />
+            <SpawnItem identifier="sm_symbol_diamond" spawnposition="ThisInventory" spawnifcantbecontained="true" spawnifinventoryfull="true" />
+            <SpawnItem identifier="sm_symbol_club" spawnposition="ThisInventory" spawnifcantbecontained="true" spawnifinventoryfull="true" />
+            <SpawnItem identifier="sm_symbol_king" spawnposition="ThisInventory" spawnifcantbecontained="true" spawnifinventoryfull="true" />
+            <SpawnItem identifier="sm_symbol_queen" spawnposition="ThisInventory" spawnifcantbecontained="true" spawnifinventoryfull="true" />
+            <SpawnItem identifier="sm_symbol_spade" spawnposition="ThisInventory" spawnifcantbecontained="true" spawnifinventoryfull="true" />
+            <SpawnItem identifier="sm_symbol_heart" spawnposition="ThisInventory" spawnifcantbecontained="true" spawnifinventoryfull="true" />
+            <SpawnItem identifier="sm_symbol_diamond" spawnposition="ThisInventory" spawnifcantbecontained="true" spawnifinventoryfull="true" />
+            <SpawnItem identifier="sm_symbol_club" spawnposition="ThisInventory" spawnifcantbecontained="true" spawnifinventoryfull="true" />
+            <Conditional HasTag="neq casinomanaged" />
+          </StatusEffect>
+          <StatusEffect type="OnUse" target="This" delay="3" stackable="false" disabledeltatime="true" setvalue="true" spawnitemrandomly="true">
+            <RequiredItem items="gamblingchip" type="Contained" />
+            <Sound file="Content/Sounds/UI/UI_labelCart.ogg" frequencymultiplier="1.2" loop="false" range="200" volume="1" />
+            <SpawnItem identifier="sm_symbol_seven" spawnposition="ThisInventory" spawnifcantbecontained="true" spawnifinventoryfull="true" />
+            <SpawnItem identifier="sm_symbol_king" spawnposition="ThisInventory" spawnifcantbecontained="true" spawnifinventoryfull="true" />
+            <SpawnItem identifier="sm_symbol_queen" spawnposition="ThisInventory" spawnifcantbecontained="true" spawnifinventoryfull="true" />
+            <SpawnItem identifier="sm_symbol_spade" spawnposition="ThisInventory" spawnifcantbecontained="true" spawnifinventoryfull="true" />
+            <SpawnItem identifier="sm_symbol_heart" spawnposition="ThisInventory" spawnifcantbecontained="true" spawnifinventoryfull="true" />
+            <SpawnItem identifier="sm_symbol_diamond" spawnposition="ThisInventory" spawnifcantbecontained="true" spawnifinventoryfull="true" />
+            <SpawnItem identifier="sm_symbol_club" spawnposition="ThisInventory" spawnifcantbecontained="true" spawnifinventoryfull="true" />
+            <SpawnItem identifier="sm_symbol_king" spawnposition="ThisInventory" spawnifcantbecontained="true" spawnifinventoryfull="true" />
+            <SpawnItem identifier="sm_symbol_queen" spawnposition="ThisInventory" spawnifcantbecontained="true" spawnifinventoryfull="true" />
+            <SpawnItem identifier="sm_symbol_spade" spawnposition="ThisInventory" spawnifcantbecontained="true" spawnifinventoryfull="true" />
+            <SpawnItem identifier="sm_symbol_heart" spawnposition="ThisInventory" spawnifcantbecontained="true" spawnifinventoryfull="true" />
+            <SpawnItem identifier="sm_symbol_diamond" spawnposition="ThisInventory" spawnifcantbecontained="true" spawnifinventoryfull="true" />
+            <SpawnItem identifier="sm_symbol_club" spawnposition="ThisInventory" spawnifcantbecontained="true" spawnifinventoryfull="true" />
+            <Conditional HasTag="neq casinomanaged" />
+          </StatusEffect>
+          <StatusEffect type="OnUse" target="This" delay="3" stackable="false" SetTags="NotRolling" setvalue="true" eventtargettag="targetslotmachine">
+            <RequiredItem items="gamblingchip" type="Contained" />
+            <TriggerEvent identifier="slotmachinewinnings" />
+            <Conditional HasTag="neq casinomanaged" />
+          </StatusEffect>
+          <StatusEffect type="OnUse" target="Contained" disabledeltatime="true">
+            <RequiredItem items="gamblingchip" type="Contained" />
+            <Remove />
+            <Conditional HasTag="neq casinomanaged" targetcontainer="true" />
+          </StatusEffect>
+        </Button>
+      </CustomInterface>
+      <LightComponent canbeselected="false" allowingameediting="false" IsOn="true" powerconsumption="0" lightcolor="255,255,255,100" range="1" flicker="0.0" flickerspeed="0.0" blinkfrequency="0.0">
+        <IsActiveConditional HasTag="jackpot" targetcontaineditem="true" />
+        <Sprite texture="%ModDir:2532991202%/Items/Misc/Gambling.png" sourcerect="225,245,82,32" depth="0.601" origin="0.5,2.75" />
+      </LightComponent>
+      <LightComponent canbeselected="false" allowingameediting="false" IsOn="true" powerconsumption="0" lightcolor="255,255,255,100" range="1" flicker="0.0" flickerspeed="0.0" blinkfrequency="0.0">
+        <IsActiveConditional HasTag="win" targetcontaineditem="true" />
+        <Sprite texture="%ModDir:2532991202%/Items/Misc/Gambling.png" sourcerect="225,245,82,32" depth="0.601" origin="0.5,2.75" />
+      </LightComponent>
+      <LightComponent canbeselected="false" allowingameediting="false" IsOn="true" powerconsumption="0" lightcolor="255,255,255,100" range="1" flicker="0.0" flickerspeed="0.0" blinkfrequency="0.0">
+        <IsActiveConditional HasStatusTag="lose" />
+        <Sprite texture="%ModDir:2532991202%/Items/Misc/Gambling.png" sourcerect="225,245,82,32" depth="0.601" origin="0.5,2.75" />
+      </LightComponent>
+      <LightComponent canbeselected="false" allowingameediting="false" IsOn="true" powerconsumption="0" lightcolor="80,0,255,255" range="1" flicker="0.1" flickerspeed="0.2" blinkfrequency="0.0">
+        <Sprite texture="%ModDir:2532991202%/Items/Misc/Gambling.png" sourcerect="142,278,141,124" depth="0.596" origin="0.5,0.43" />
+      </LightComponent>
+      <LightComponent canbeselected="false" allowingameediting="false" IsOn="true" powerconsumption="0" lightcolor="255,0,0,255" range="1" flicker="0.1" flickerspeed="0.2" pulseamount="0.7" pulsefrequency="1" blinkfrequency="0.0">
+        <Sprite texture="%ModDir:2532991202%/Items/Misc/Gambling.png" sourcerect="142,403,141,124" depth="0.596" origin="0.5,0.43" />
+      </LightComponent>
+      <LightComponent canbeselected="false" allowingameediting="false" IsOn="true" powerconsumption="0" lightcolor="0,75,255,255" range="1" flicker="0.0" flickerspeed="0.0" blinkfrequency="1.0">
+        <Sprite texture="%ModDir:2532991202%/Items/Misc/Gambling.png" sourcerect="225,179,19,14" depth="0.596" origin="-1.15,1.6" />
+      </LightComponent>
+      <LightComponent canbeselected="false" allowingameediting="false" IsOn="true" powerconsumption="0" lightcolor="255,255,255,120" range="1" LightOffset="0,-30">
+        <Sprite texture="%ModDir:2532991202%/Items/Misc/Gambling.png" sourcerect="0,500,141,64" depth="0.596" origin="0.5,0.5" />
+      </LightComponent>
+      <LightComponent canbeselected="false" allowingameediting="false" IsOn="true" powerconsumption="10" lightcolor="255,255,100,255" range="150" pulseamount="0.5" pulsefrequency="5" />
+      <ItemContainer canbeselected="false" allowaccess="false" capacity="3" hideitems="false" maxstacksize="1" itempos="38,-145" iteminterval="32,1" itemrotation="0" itemsperrow="3" containedspritedepths="0.598,0.598,0.598,0.598">
+        <Containable items="anyslot" />
+        <SlotIcon slotindex="0" texture="%ModDir:2532991202%/Items/Misc/Gambling.png" sourcerect="287,134,91,53" />
+      </ItemContainer>
+      <ItemContainer canbeselected="true" selectkey="Select" capacity="1" maxstacksize="1" hideitems="false" itempos="70,-203" containedspritedepths="0.598">
+        <GuiFrame style="ItemUI" relativeoffset="0,-100" anchor="BottomCenter" relativesize="0.08,0.16" />
+        <Containable items="prize,gamblingchip">
+          <StatusEffect type="OnInserted" target="This" targetitemcomponent="ItemContainer" allowdraganddrop="true" allowaccess="true" setvalue="true">
+            <RequiredItem items="win,jackpot" type="Contained" />
+            <Sound file="Content/Sounds/UI/UI_labelMarkka.ogg" frequencymultiplier="1.0" loop="false" range="200" volume="1" />
+          </StatusEffect>
+          <StatusEffect type="OnContaining" target="This" targetitemcomponent="CustomInterface" canbeselected="true" drawhud="true" setvalue="true" interval="0.1">
+            <RequiredItem items="gamblingchip" type="Contained" />
+          </StatusEffect>
+          <StatusEffect type="OnContaining" target="This" StatusEffectTags="haschip" duration="0.1">
+            <RequiredItem items="gamblingchip" type="Contained" />
+          </StatusEffect>
+          <StatusEffect type="OnRemoved" target="This" SetTags="ready" targetitemcomponent="ItemContainer" allowdraganddrop="true" allowaccess="true" setvalue="true">
+            <RequiredItem items="anyslot" type="Contained" />
+            <Conditional HasTag="neq casinomanaged" />
+          </StatusEffect>
+        </Containable>
+      </ItemContainer>
+      <DecorativeSprite texture="%ModDir:2532991202%/Items/Misc/Gambling.png" sourcerect="142,179,82,32" origin="0.5,2.77" depth="0.598">
+        <Conditional HasTag="casinojackpot" />
+      </DecorativeSprite>
+      <DecorativeSprite texture="%ModDir:2532991202%/Items/Misc/Gambling.png" sourcerect="142,212,82,32" origin="0.5,2.77" depth="0.598">
+        <Conditional HasTag="casinowin" />
+      </DecorativeSprite>
+      <DecorativeSprite texture="%ModDir:2532991202%/Items/Misc/Gambling.png" sourcerect="142,245,82,32" origin="0.5,2.77" depth="0.598">
+        <Conditional HasTag="casinoloss" />
+      </DecorativeSprite>
+      <LightComponent canbeselected="false" allowingameediting="false" IsOn="true" powerconsumption="0" lightcolor="255,255,255,100" range="1" flicker="0.0" flickerspeed="0.0" blinkfrequency="0.0">
+        <IsActiveConditional HasTag="casinojackpot" />
+        <Sprite texture="%ModDir:2532991202%/Items/Misc/Gambling.png" sourcerect="225,245,82,32" depth="0.601" origin="0.5,2.75" />
+      </LightComponent>
+      <LightComponent canbeselected="false" allowingameediting="false" IsOn="true" powerconsumption="0" lightcolor="255,255,255,100" range="1" flicker="0.0" flickerspeed="0.0" blinkfrequency="0.0">
+        <IsActiveConditional HasTag="casinowin" />
+        <Sprite texture="%ModDir:2532991202%/Items/Misc/Gambling.png" sourcerect="225,245,82,32" depth="0.601" origin="0.5,2.75" />
+      </LightComponent>
+      <LightComponent canbeselected="false" allowingameediting="false" IsOn="true" powerconsumption="0" lightcolor="255,255,255,100" range="1" flicker="0.0" flickerspeed="0.0" blinkfrequency="0.0">
+        <IsActiveConditional HasTag="casinoloss" />
+        <Sprite texture="%ModDir:2532991202%/Items/Misc/Gambling.png" sourcerect="225,245,82,32" depth="0.601" origin="0.5,2.75" />
+      </LightComponent>
+      <DecorativeSprite texture="%ModDir:2532991202%/Items/Misc/Gambling.png" sourcerect="142,0,22,36" origin="0.5,0.5" depth="0.598" offset="-32.5,-27.5">
+        <Conditional HasTag="casinoreel1_seven" />
+      </DecorativeSprite>
+      <DecorativeSprite texture="%ModDir:2532991202%/Items/Misc/Gambling.png" sourcerect="165,0,22,36" origin="0.5,0.5" depth="0.598" offset="-32.5,-27.5">
+        <Conditional HasTag="casinoreel1_king" />
+      </DecorativeSprite>
+      <DecorativeSprite texture="%ModDir:2532991202%/Items/Misc/Gambling.png" sourcerect="188,0,22,36" origin="0.5,0.5" depth="0.598" offset="-32.5,-27.5">
+        <Conditional HasTag="casinoreel1_queen" />
+      </DecorativeSprite>
+      <DecorativeSprite texture="%ModDir:2532991202%/Items/Misc/Gambling.png" sourcerect="211,0,22,36" origin="0.5,0.5" depth="0.598" offset="-32.5,-27.5">
+        <Conditional HasTag="casinoreel1_spade" />
+      </DecorativeSprite>
+      <DecorativeSprite texture="%ModDir:2532991202%/Items/Misc/Gambling.png" sourcerect="234,0,22,36" origin="0.5,0.5" depth="0.598" offset="-32.5,-27.5">
+        <Conditional HasTag="casinoreel1_heart" />
+      </DecorativeSprite>
+      <DecorativeSprite texture="%ModDir:2532991202%/Items/Misc/Gambling.png" sourcerect="257,0,22,36" origin="0.5,0.5" depth="0.598" offset="-32.5,-27.5">
+        <Conditional HasTag="casinoreel1_diamond" />
+      </DecorativeSprite>
+      <DecorativeSprite texture="%ModDir:2532991202%/Items/Misc/Gambling.png" sourcerect="280,0,22,36" origin="0.5,0.5" depth="0.598" offset="-32.5,-27.5">
+        <Conditional HasTag="casinoreel1_club" />
+      </DecorativeSprite>
+      <DecorativeSprite texture="%ModDir:2532991202%/Items/Misc/Gambling.png" sourcerect="142,0,22,36" origin="0.5,0.5" depth="0.598" offset="-0.5,-27.5">
+        <Conditional HasTag="casinoreel2_seven" />
+      </DecorativeSprite>
+      <DecorativeSprite texture="%ModDir:2532991202%/Items/Misc/Gambling.png" sourcerect="165,0,22,36" origin="0.5,0.5" depth="0.598" offset="-0.5,-27.5">
+        <Conditional HasTag="casinoreel2_king" />
+      </DecorativeSprite>
+      <DecorativeSprite texture="%ModDir:2532991202%/Items/Misc/Gambling.png" sourcerect="188,0,22,36" origin="0.5,0.5" depth="0.598" offset="-0.5,-27.5">
+        <Conditional HasTag="casinoreel2_queen" />
+      </DecorativeSprite>
+      <DecorativeSprite texture="%ModDir:2532991202%/Items/Misc/Gambling.png" sourcerect="211,0,22,36" origin="0.5,0.5" depth="0.598" offset="-0.5,-27.5">
+        <Conditional HasTag="casinoreel2_spade" />
+      </DecorativeSprite>
+      <DecorativeSprite texture="%ModDir:2532991202%/Items/Misc/Gambling.png" sourcerect="234,0,22,36" origin="0.5,0.5" depth="0.598" offset="-0.5,-27.5">
+        <Conditional HasTag="casinoreel2_heart" />
+      </DecorativeSprite>
+      <DecorativeSprite texture="%ModDir:2532991202%/Items/Misc/Gambling.png" sourcerect="257,0,22,36" origin="0.5,0.5" depth="0.598" offset="-0.5,-27.5">
+        <Conditional HasTag="casinoreel2_diamond" />
+      </DecorativeSprite>
+      <DecorativeSprite texture="%ModDir:2532991202%/Items/Misc/Gambling.png" sourcerect="280,0,22,36" origin="0.5,0.5" depth="0.598" offset="-0.5,-27.5">
+        <Conditional HasTag="casinoreel2_club" />
+      </DecorativeSprite>
+      <DecorativeSprite texture="%ModDir:2532991202%/Items/Misc/Gambling.png" sourcerect="142,0,22,36" origin="0.5,0.5" depth="0.598" offset="31.5,-27.5">
+        <Conditional HasTag="casinoreel3_seven" />
+      </DecorativeSprite>
+      <DecorativeSprite texture="%ModDir:2532991202%/Items/Misc/Gambling.png" sourcerect="165,0,22,36" origin="0.5,0.5" depth="0.598" offset="31.5,-27.5">
+        <Conditional HasTag="casinoreel3_king" />
+      </DecorativeSprite>
+      <DecorativeSprite texture="%ModDir:2532991202%/Items/Misc/Gambling.png" sourcerect="188,0,22,36" origin="0.5,0.5" depth="0.598" offset="31.5,-27.5">
+        <Conditional HasTag="casinoreel3_queen" />
+      </DecorativeSprite>
+      <DecorativeSprite texture="%ModDir:2532991202%/Items/Misc/Gambling.png" sourcerect="211,0,22,36" origin="0.5,0.5" depth="0.598" offset="31.5,-27.5">
+        <Conditional HasTag="casinoreel3_spade" />
+      </DecorativeSprite>
+      <DecorativeSprite texture="%ModDir:2532991202%/Items/Misc/Gambling.png" sourcerect="234,0,22,36" origin="0.5,0.5" depth="0.598" offset="31.5,-27.5">
+        <Conditional HasTag="casinoreel3_heart" />
+      </DecorativeSprite>
+      <DecorativeSprite texture="%ModDir:2532991202%/Items/Misc/Gambling.png" sourcerect="257,0,22,36" origin="0.5,0.5" depth="0.598" offset="31.5,-27.5">
+        <Conditional HasTag="casinoreel3_diamond" />
+      </DecorativeSprite>
+      <DecorativeSprite texture="%ModDir:2532991202%/Items/Misc/Gambling.png" sourcerect="280,0,22,36" origin="0.5,0.5" depth="0.598" offset="31.5,-27.5">
+        <Conditional HasTag="casinoreel3_club" />
+      </DecorativeSprite>
+      <ItemComponent>
+        <StatusEffect type="Always" target="This">
+          <Conditional HasTag="Rolling" />
+          <Sound file="Content/Sounds/UI/UIswitch2.ogg" loop="true" range="250" volume="1" frequencymultiplier="2.0" />
+        </StatusEffect>
+        <StatusEffect type="Always" target="This">
+          <Conditional HasTag="casinojackpot" />
+          <Sound file="Content/Sounds/ClubMusic_alien.ogg" loop="true" range="250" volume="1" frequencymultiplier="1.35" />
+          <ParticleEmitter particle="confetti" scalemin="0.35" scalemax="0.5" anglemin="20" anglemax="160" distancemin="30" distancemax="50" emitinterval="0.25" particleamount="10" velocitymin="120" velocitymax="200" />
+        </StatusEffect>
+      </ItemComponent>
+      <ItemContainer capacity="1" maxstacksize="1" canbeselected="false" hideitems="true" allowaccess="false" allowdraganddrop="false">
+        <Containable items="gamblingchip" />
+      </ItemContainer>
+    </Item>
+  </Override>
+</Items>
